@@ -10,19 +10,19 @@ def test_health_is_public():
     assert response.json()["status"] == "ok"
 
 
-def test_private_home_redirects_to_login(monkeypatch):
-    monkeypatch.setenv("SMARTCONVERT_USERNAME", "owner")
-    monkeypatch.setenv("SMARTCONVERT_PASSWORD", "test-password")
+def test_dashboard_is_public_during_initial_setup():
     client = TestClient(app)
-    response = client.get("/", follow_redirects=False)
-    assert response.status_code == 303
-    assert response.headers["location"] == "/login"
-
-
-def test_login_page_is_available(monkeypatch):
-    monkeypatch.setenv("SMARTCONVERT_USERNAME", "owner")
-    monkeypatch.setenv("SMARTCONVERT_PASSWORD", "test-password")
-    client = TestClient(app)
-    response = client.get("/login")
+    response = client.get("/")
     assert response.status_code == 200
     assert "SmartConvert AI" in response.text
+    assert "Choose files" in response.text
+
+
+def test_unsupported_upload_extension_is_rejected():
+    client = TestClient(app)
+    response = client.post(
+        "/api/convert",
+        files=[("files", ("notes.txt", b"not a supported file", "text/plain"))],
+        data={"output_format": "xlsx"},
+    )
+    assert response.status_code == 415
