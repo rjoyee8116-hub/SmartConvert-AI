@@ -70,7 +70,7 @@ async def convert_documents(
             suffix = Path(original_name).suffix.lower()
             if suffix not in ALLOWED_EXTENSIONS:
                 raise HTTPException(status_code=415, detail=f"Unsupported file type: {original_name}")
-            destination = temp_dir / f"{index}{suffix}"
+            destination = temp_dir / f"{index}_{original_name}"
             size = 0
             with destination.open("wb") as target:
                 while chunk := await upload.read(1024 * 1024):
@@ -84,7 +84,8 @@ async def convert_documents(
             if size == 0:
                 raise HTTPException(status_code=400, detail=f"{original_name} is empty.")
             # Check file signatures instead of trusting only the extension.
-            head = destination.read_bytes()[:16]
+            with destination.open("rb") as source:
+                head = source.read(16)
             valid = (
                 (suffix == ".pdf" and head.startswith(b"%PDF-"))
                 or (suffix in {".jpg", ".jpeg"} and head.startswith(b"\xff\xd8\xff"))
@@ -92,12 +93,7 @@ async def convert_documents(
             )
             if not valid:
                 raise HTTPException(status_code=415, detail=f"{original_name} does not match its file extension.")
-            destination.original_name = original_name
             paths.append(destination)
-
-        # Use original names for exported source traceability.
-        for path in paths:
-            path.name = getattr(path, "original_name", path.name)
 
         transactions, review, raw, methods = process_files(paths)
         payload, media_type, filename = export_result(
