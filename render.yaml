@@ -1,0 +1,7 @@
+services:
+  - type: web
+    name: smartconvert-ai
+    runtime: docker
+    plan: free
+    healthCheckPath: /health
+    autoDeploy: false
