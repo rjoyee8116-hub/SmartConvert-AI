@@ -1,0 +1,15 @@
+# Core API
+fastapi
+uvicorn[standard]
+python-multipart
+
+# PDF and tabular processing
+PyMuPDF
+pdfplumber
+pandas
+openpyxl
+Pillow
+
+# Testing
+pytest
+httpx
