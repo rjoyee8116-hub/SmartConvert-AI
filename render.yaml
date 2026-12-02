@@ -5,3 +5,10 @@ services:
     plan: free
     healthCheckPath: /health
     autoDeploy: false
+    envVars:
+      - key: SECRET_KEY
+        generateValue: true
+      - key: SMARTCONVERT_USERNAME
+        sync: false
+      - key: SMARTCONVERT_PASSWORD
+        sync: false
