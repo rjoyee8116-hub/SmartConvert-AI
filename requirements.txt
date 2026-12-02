@@ -4,12 +4,14 @@ uvicorn[standard]
 python-multipart
 itsdangerous
 
-# PDF and tabular processing
+# PDF, image, OCR and document processing
 PyMuPDF
 pdfplumber
 pandas
 openpyxl
 Pillow
+pytesseract
+python-docx
 
 # Testing
 pytest
