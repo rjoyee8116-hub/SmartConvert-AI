@@ -1,0 +1,23 @@
+# Python caches and virtual environments
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+.pytest_cache/
+
+# Local configuration and private files
+.env
+.env.*
+!.env.example
+uploads/
+outputs/
+*.pdf
+*.png
+*.jpg
+*.jpeg
+*.xlsx
+*.csv
+
+# Git metadata
+.git/
+.github/
